@@ -137,8 +137,8 @@ recompile both and re-run `tools/build_schema.py` against a fresh `schema.tsv`.
 - Some UPR options are game-specific. The Sun/Moon-only totem section is shown for completeness but is
   ignored for X/Y.
 - UPR-FVX 1.6.3 can hang when **Evolutions → Random every level** is combined with evolution-copying
-  randomizers such as BST changes. XY Lab blocks that combination before starting and asks you to use
-  **Random** instead. The Chaos preset uses **Random** for this reason.
+  randomizers such as BST changes. XY Lab automatically switches that option to **Random** and shows a
+  notice. The Chaos preset uses **Random** for this reason.
 - The app is not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company.
 
 ## Credits and license
