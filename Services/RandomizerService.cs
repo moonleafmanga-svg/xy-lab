@@ -468,7 +468,7 @@ public sealed class RandomizerService
         process.BeginErrorReadLine();
 
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        timeout.CancelAfter(TimeSpan.FromMinutes(20));
+        timeout.CancelAfter(TimeSpan.FromMinutes(12));
         using var registration = timeout.Token.Register(() =>
         {
             try
@@ -499,7 +499,10 @@ public sealed class RandomizerService
             {
                 throw;
             }
-            return new ProcessResult(false, stdout.ToString(), stderr.ToString());
+            return new ProcessResult(
+                false,
+                stdout.ToString(),
+                stderr.ToString() + Environment.NewLine + "The randomizer timed out after 12 minutes.");
         }
 
         // Ensure async output callbacks have drained.

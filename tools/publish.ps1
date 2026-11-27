@@ -1,5 +1,5 @@
-param(
-    [string]$Version = '1.0.0',
+﻿param(
+    [string]$Version = '1.0.1',
     [string]$Runtime = 'win-x64'
 )
 
@@ -26,7 +26,8 @@ if ($LASTEXITCODE -ne 0) {
     throw 'dotnet publish failed.'
 }
 
-Write-Host 'Creating release zip…'
+Write-Host 'Creating release zipâ€¦'
 Compress-Archive -Path (Join-Path $dist '*') -DestinationPath $zip -CompressionLevel Optimal
 $size = [math]::Round((Get-Item $zip).Length / 1MB, 1)
 Write-Host "Release ready: $zip ($size MB)"
+

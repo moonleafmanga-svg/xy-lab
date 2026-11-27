@@ -145,7 +145,7 @@ const PRESETS = {
       allowWonderGuard: true,
       pokemonPalettesMod: "RANDOM",
       pokemonPalettesFollowTypes: true,
-      evolutionsMod: "RANDOM_EVERY_LEVEL",
+      evolutionsMod: "RANDOM",
       evosForceChange: true,
       evosAllowAltFormes: true,
       evosNoConvergence: true,
@@ -1303,6 +1303,7 @@ function startRunUI() {
   document.getElementById("progressPct").textContent = "0%";
   document.getElementById("progressFill").style.width = "0%";
   document.getElementById("progressFill").style.background = "";
+  document.getElementById("runNote").textContent = "Working… 3DS randomization can take a few minutes.";
   appendLog("Starting randomization…");
   startRunTimer();
   renderRunbar();
@@ -1313,10 +1314,14 @@ function startRunTimer() {
   state.runTimer = setInterval(() => {
     if (!state.running) return;
     const elapsed = (Date.now() - state.runStartedAt) / 1000;
-    const target = elapsed < 8 ? 12 : elapsed < 20 ? 22 : elapsed < 45 ? 38 : elapsed < 90 ? 62 : 84;
+    const target = elapsed < 10 ? 10 : elapsed < 25 ? 24 : elapsed < 60 ? 42 : elapsed < 150 ? 62 : 90;
     if (state.runPercent < target) {
       state.runPercent = Math.min(90, state.runPercent + 1);
       updateProgressUI();
+    }
+    const note = document.getElementById("runNote");
+    if (note) {
+      note.textContent = `Working… ${formatDuration(elapsed)} elapsed · 3DS randomization can take a few minutes.`;
     }
   }, 900);
 }
@@ -1361,6 +1366,7 @@ function finishRunUI(result) {
   state.lastRun = result;
   saveState();
   renderRunbar();
+  document.getElementById("runNote").textContent = "Creates a title folder for Luma3DS or Citra.";
   if (result.success) {
     appendLog("Randomization complete.");
     showSuccessModal(result);
@@ -1643,6 +1649,13 @@ function startRandomization() {
     toast("The engine is not installed yet.", "error");
     showEngineModal();
     return;
+  }
+  if (state.values.evolutionsMod === "RANDOM_EVERY_LEVEL") {
+    state.values.evolutionsMod = "RANDOM";
+    state.preset = null;
+    saveState();
+    renderAll();
+    toast("UPR-FVX 1.6.3 can hang on “Random every level”; switched Evolutions to “Random” for this run.", "info");
   }
   if (state.seed) {
     const seed = state.seed.trim();

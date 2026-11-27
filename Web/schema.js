@@ -1133,7 +1133,7 @@ window.SCHEMA = {
     "evolutionsMod": {
       "key": "evolutionsMod",
       "label": "Evolutions",
-      "help": "Randomize what evolves into what.",
+      "help": "Randomize what evolves into what. “Random every level” is automatically switched to “Random” because UPR-FVX 1.6.3 can hang on it.",
       "group": "Evolution graph",
       "section": "evolutions",
       "type": "enum",
@@ -1153,7 +1153,7 @@ window.SCHEMA = {
         },
         {
           "value": "RANDOM_EVERY_LEVEL",
-          "label": "Random every level"
+          "label": "Random every level (unstable)"
         }
       ]
     },

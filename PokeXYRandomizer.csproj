@@ -10,7 +10,7 @@
     <RootNamespace>PokeXYRandomizer</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\XYLab.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>XY Lab</Authors>
     <Product>XY Lab — Pokémon X/Y Randomizer</Product>
     <Description>A focused desktop front-end for the Universal Pokémon Randomizer FVX engine.</Description>
@@ -40,3 +40,4 @@
   </ItemGroup>
 
 </Project>
+

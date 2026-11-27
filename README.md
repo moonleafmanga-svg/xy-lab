@@ -80,7 +80,7 @@ share it with your partner before they randomize.
 ```
 
 `fetch_engine.ps1` pulls the pinned UPR-FVX release and verifies its SHA-256. `publish.ps1` creates
-`dist\XYLab\` and `dist\XYLab-v1.0.0-win-x64.zip`.
+`dist\XYLab\` and `dist\XYLab-v1.0.1-win-x64.zip`.
 
 For a plain developer build:
 
@@ -136,6 +136,9 @@ recompile both and re-run `tools/build_schema.py` against a fresh `schema.tsv`.
 - X/Y has no built-in randomizer of its own; the app uses UPR-FVX's battle-tested engine under the hood.
 - Some UPR options are game-specific. The Sun/Moon-only totem section is shown for completeness but is
   ignored for X/Y.
+- UPR-FVX 1.6.3 can hang when **Evolutions → Random every level** is combined with evolution-copying
+  randomizers such as BST changes. XY Lab blocks that combination before starting and asks you to use
+  **Random** instead. The Chaos preset uses **Random** for this reason.
 - The app is not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company.
 
 ## Credits and license

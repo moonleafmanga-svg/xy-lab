@@ -183,7 +183,7 @@ public partial class MainWindow : Window
         Post(new
         {
             type = "init",
-            appVersion = "1.0.0",
+            appVersion = "1.0.1",
             engineVersion = EngineService.EngineVersion,
             defaultOutput,
             defaultSeed = "",
@@ -727,3 +727,4 @@ public partial class MainWindow : Window
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 }
+

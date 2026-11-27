@@ -151,7 +151,7 @@ META = {
     "pokemonPalettesShinyFromNormal": ("Shiny from normal", "Derive shiny palettes from normal ones.", "Palettes", False, True),
 
     # Evolutions ---------------------------------------------------------------
-    "evolutionsMod": ("Evolutions", "Randomize what evolves into what.", "Evolution graph", True, False),
+    "evolutionsMod": ("Evolutions", "Randomize what evolves into what. “Random every level” is automatically switched to “Random” because UPR-FVX 1.6.3 can hang on it.", "Evolution graph", True, False),
     "evosSimilarStrength": ("Similar strength evolutions", "Keep evolutions close in power.", "Evolution graph", True, False),
     "evosSameTyping": ("Same-type evolutions", "Prefer evolutions that keep a type.", "Evolution graph", False, True),
     "evosMaxThreeStages": ("Max three stages", "Avoid four-stage families.", "Evolution graph", False, True),
@@ -296,7 +296,7 @@ OPTIONS = {
         "RANDOM_FOLLOW_EVOLUTIONS": "Random, follow evolutions",
         "COMPLETELY_RANDOM": "Completely random",
     },
-    "EvolutionsMod": {"UNCHANGED": "Keep original", "RANDOM": "Random", "RANDOM_EVERY_LEVEL": "Random every level"},
+    "EvolutionsMod": {"UNCHANGED": "Keep original", "RANDOM": "Random", "RANDOM_EVERY_LEVEL": "Random every level (unstable)"},
     "MovesetsMod": {
         "UNCHANGED": "Keep original",
         "RANDOM_PREFER_SAME_TYPE": "Random, prefer same type",
