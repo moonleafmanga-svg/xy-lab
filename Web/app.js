@@ -471,6 +471,10 @@ function handleHostMessage(message) {
       if (!state.output && message.defaultOutput) state.output = message.defaultOutput;
       renderAll();
       resetMainScroll();
+      if (state.migratedEvolution) {
+        state.migratedEvolution = false;
+        toast("Updated your saved Evolutions setting from “Random every level” to “Random” to avoid a UPR-FVX 1.6.3 hang.", "info");
+      }
       break;
     case "engine":
       state.engine = message;
@@ -741,6 +745,12 @@ function loadState() {
     if (saved.preset) state.preset = saved.preset;
     if (saved.rom) state.rom = saved.rom;
     if (saved.update) state.update = saved.update;
+    if (state.values.evolutionsMod === "RANDOM_EVERY_LEVEL") {
+      state.values.evolutionsMod = "RANDOM";
+      state.preset = null;
+      state.migratedEvolution = true;
+      saveState();
+    }
   } catch {
     // Ignore invalid saved state.
   }
