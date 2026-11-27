@@ -35,6 +35,7 @@ No installer or admin rights are required.
   UPR-FVX option (183 fields), searchable and grouped.
 - Import/export UPR `.rnqs` settings files, and save/load XY Lab presets.
 - Detects the game name/code from the dump before you start.
+- Custom XY Lab app icon and a focused, keyboard-friendly shell.
 - Pinned engine (`UPR-FVX v1.6.3`) and a first-run download fallback if the bundled engine is missing.
 
 ## Quick start
@@ -87,26 +88,27 @@ For a plain developer build:
 dotnet build
 ```
 
-The WPF shell is under `PokeXYRandomizer/`. The UI is plain HTML/CSS/JS in `PokeXYRandomizer/Web/`
-and is rendered by WebView2. Engine operations and settings serialization happen in C#.
+The WPF shell lives at the repo root (`MainWindow.xaml`, `Services/`). The UI is plain HTML/CSS/JS in
+`Web/` and is rendered by WebView2. Engine operations and settings serialization happen in C#.
 
 ### Bridge
 
 The Java bridge lets the app use UPR-FVX's own `Settings` serializer instead of reimplementing its
-versioned bit-packed format. It is compiled against the pinned engine:
+versioned bit-packed format. `CliLauncher` also works around UPR-FVX 1.6.3's CLI refusing 3DS ROMs
+with `EXTRA_MEMORY_NOT_AVAILABLE`. Both are compiled against the pinned engine:
 
 ```powershell
-javac -cp engine\UPR-FVX.jar -d Bridge Bridge\UprBridge.java
+javac -cp engine\UPR-FVX.jar -d Bridge Bridge\UprBridge.java Bridge\CliLauncher.java
 ```
 
-The compiled class is checked in at `Bridge/app/UprBridge.class` so the app runs without a JDK.
-If you bump the UPR-FVX version, recompile the bridge and re-run `tools/build_schema.py` against a
-fresh `schema.tsv`.
+The compiled classes are checked in at `Bridge/app/UprBridge.class` and
+`Bridge/app/CliLauncher.class`, so the app runs without a JDK. If you bump the UPR-FVX version,
+recompile both and re-run `tools/build_schema.py` against a fresh `schema.tsv`.
 
 ## Project layout
 
 ```
-PokeXYRandomizer/
+.
 ├─ MainWindow.xaml(.cs)       WPF + WebView2 host
 ├─ Services/
 │  ├─ EngineService.cs        engine detection, download, ROM inspection
@@ -116,9 +118,15 @@ PokeXYRandomizer/
 │  ├─ styles.css              design system
 │  ├─ app.js                  state, presets, settings rendering, host messaging
 │  └─ schema.js               generated settings schema (183 fields)
-├─ Bridge/UprBridge.java      settings/import/inspect bridge (compiled to Bridge/app)
-├─ tools/build_schema.py      generates Web/schema.js from Bridge/schema.tsv
-└─ engine/                    pinned UPR-FVX v1.6.3 + Java runtime + bridge class
+├─ Bridge/
+│  ├─ UprBridge.java          settings encode/decode/inspect bridge
+│  └─ CliLauncher.java        fixes the 3DS extra-memory CLI flag
+├─ tools/
+│  ├─ fetch_engine.ps1        downloads and verifies the pinned engine
+│  ├─ publish.ps1             builds the self-contained release zip
+│  ├─ build_schema.py         regenerates Web/schema.js
+│  └─ make_icon.ps1           generates the app icon
+└─ engine/                    created by fetch_engine.ps1 (not committed)
 ```
 
 ## Notes and limits
