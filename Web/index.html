@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>XY Lab — Pokémon X/Y Randomizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-x"></div>
+  <div class="ambient ambient-y"></div>
+
+  <header class="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0">
+      <div class="logo"><span>X</span><span>Y</span></div>
+      <div class="brand-text">
+        <div class="brand-title">XY LAB</div>
+        <div class="brand-sub">POKÉMON X/Y RANDOMIZER</div>
+      </div>
+    </div>
+    <div class="top-spacer"></div>
+    <button class="pill engine-pill" id="enginePill" title="Randomizer engine status">
+      <span class="status-dot"></span><span id="enginePillText">Checking engine</span>
+    </button>
+    <button class="ghost-btn" id="btnLoadPreset" title="Load an XY Lab preset">Load</button>
+    <button class="ghost-btn" id="btnSavePreset" title="Save the current settings">Save</button>
+    <button class="ghost-btn" id="btnImportRnqs" title="Import a UPR .rnqs settings file">Import .rnqs</button>
+    <button class="icon-btn" id="btnHelp" title="Help & credits">?</button>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACE</div>
+      <nav id="sideNav" class="side-nav"></nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="side-label">MODE</div>
+      <label class="mode-switch">
+        <span>
+          <strong id="modeTitle">Simple mode</strong>
+          <small id="modeSub">Only the settings that matter most</small>
+        </span>
+        <input type="checkbox" id="simpleToggle" checked>
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+      </label>
+
+      <div class="sidebar-credit">
+        <div>Engine: UPR-FVX</div>
+        <button class="link-btn" data-url="https://github.com/upr-fvx/universal-pokemon-randomizer-fvx">Open source</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="setupView" class="view">
+        <div class="hero">
+          <div class="eyebrow"><span class="eyebrow-line"></span>KALOS, REBUILT</div>
+          <h1>Make Kalos<br><em>unpredictable.</em></h1>
+          <p class="hero-copy">
+            A focused randomizer for Pokémon X &amp; Y. Choose the rules, keep your own decrypted dump,
+            and build a LayeredFS patch that works in Citra and on a Luma3DS 3DS.
+          </p>
+          <div class="hero-chips">
+            <span>Gen 6</span><span>721 species</span><span>LayeredFS output</span><span>Seed reproducible</span>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <div class="card rom-card" id="romCard">
+            <div class="card-head">
+              <div>
+                <div class="kicker">STEP 01</div>
+                <h2>Your X/Y dump</h2>
+              </div>
+              <span class="format-badge" id="romFormat">.3ds / .cci / .cia</span>
+            </div>
+
+            <div class="dropzone" id="dropzone" tabindex="0">
+              <div class="drop-icon" id="dropIcon"></div>
+              <div class="drop-main" id="dropMain">Drop your decrypted X/Y dump here</div>
+              <div class="drop-sub" id="dropSub">or click to browse. The file never leaves your PC.</div>
+              <div class="drop-formats">3DS · CCI · CIA · CXI · APP</div>
+            </div>
+
+            <div class="rom-selected hidden" id="romSelected">
+              <div class="file-icon">3DS</div>
+              <div class="file-meta">
+                <div class="file-name" id="romName">—</div>
+                <div class="file-sub" id="romSub">—</div>
+              </div>
+              <button class="mini-btn" id="btnClearRom">Change</button>
+            </div>
+
+            <div class="rom-detected hidden" id="romDetected">
+              <span class="status-dot"></span>
+              <span id="romDetectedText">Detected Pokémon X</span>
+              <span class="detected-tag" id="romCode"></span>
+            </div>
+            <div class="rom-warning hidden" id="romWarning"></div>
+
+            <div class="update-row">
+              <div class="update-copy">
+                <strong>Game update <span class="muted">(optional)</span></strong>
+                <small>Match the update installed on your 3DS or in Citra.</small>
+              </div>
+              <div class="update-actions">
+                <span id="updateName" class="muted small">None loaded</span>
+                <button class="mini-btn" id="btnChooseUpdate">Choose</button>
+                <button class="mini-btn subtle hidden" id="btnClearUpdate">×</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card run-card">
+            <div class="card-head">
+              <div>
+                <div class="kicker">STEP 02</div>
+                <h2>Output &amp; seed</h2>
+              </div>
+              <span class="mini-tag">LayeredFS</span>
+            </div>
+
+            <label class="field-label">Patch folder</label>
+            <button class="path-picker" id="btnChooseOutput">
+              <span class="path-icon" id="pathIcon"></span>
+              <span class="path-text" id="outputPath">Choose a folder…</span>
+              <span class="path-edit">Browse</span>
+            </button>
+            <div class="hint">A 16-hex title folder will be created inside. Existing files in it get replaced.</div>
+
+            <label class="field-label">Seed</label>
+            <div class="seed-row">
+              <input id="seedInput" class="text-input" inputmode="numeric" placeholder="Random seed" spellcheck="false">
+              <button class="icon-btn dice" id="btnDice" title="Generate a random seed"></button>
+            </div>
+            <div class="hint">Leave blank for a fresh random seed. A fixed seed recreates the same run.</div>
+
+            <div class="setup-summary">
+              <div><span id="setupChanges">0</span> settings changed</div>
+              <div id="setupPreset">Custom rules</div>
+            </div>
+
+            <button class="primary-btn" id="btnStartSetup">
+              <span>Randomize my game</span>
+              <span class="btn-arrow">→</span>
+            </button>
+            <div class="micro">Nothing is uploaded. The patch is written locally.</div>
+          </div>
+        </div>
+
+        <div class="section-title-row">
+          <div>
+            <div class="kicker">STEP 03</div>
+            <h2>Pick a starting point</h2>
+          </div>
+          <button class="link-btn" id="btnOpenSettings">Fine-tune every setting →</button>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </section>
+
+      <section id="settingsView" class="view hidden">
+        <div class="settings-top">
+          <div>
+            <div class="kicker" id="settingsKicker">SETTINGS</div>
+            <h1 class="settings-title" id="settingsTitle">Starters &amp; Gifts</h1>
+            <p class="settings-blurb" id="settingsBlurb"></p>
+          </div>
+          <div class="settings-tools">
+            <div class="search-wrap">
+              <span class="search-icon"></span>
+              <input id="searchInput" class="search-input" placeholder="Search all settings…" autocomplete="off">
+              <kbd>Ctrl K</kbd>
+            </div>
+            <button class="ghost-btn" id="btnResetSection">Reset section</button>
+          </div>
+        </div>
+        <div id="settingsBody"></div>
+      </section>
+
+      <section id="presetsView" class="view hidden">
+        <div class="settings-top">
+          <div>
+            <div class="kicker">STARTING POINTS</div>
+            <h1 class="settings-title">Presets</h1>
+            <p class="settings-blurb">Apply a curated set of rules, then tweak anything you like. Presets never touch your ROM or output path.</p>
+          </div>
+        </div>
+        <div class="preset-list" id="presetList"></div>
+      </section>
+
+      <section id="allView" class="view hidden">
+        <div class="settings-top">
+          <div>
+            <div class="kicker">COMPLETE CONTROL</div>
+            <h1 class="settings-title">All settings</h1>
+            <p class="settings-blurb">Every user-facing option in the UPR-FVX engine, including the niche stuff.</p>
+          </div>
+          <div class="settings-tools">
+            <div class="search-wrap">
+              <span class="search-icon"></span>
+              <input id="searchInputAll" class="search-input" placeholder="Search all settings…" autocomplete="off">
+              <kbd>Ctrl K</kbd>
+            </div>
+            <button class="ghost-btn" id="btnResetAll">Reset all</button>
+          </div>
+        </div>
+        <div id="allBody"></div>
+      </section>
+    </main>
+
+    <aside class="runbar">
+      <div class="runbar-inner">
+        <div class="runbar-head">
+          <div class="runbar-title">RUN SUMMARY</div>
+          <span class="run-state" id="runState">Not started</span>
+        </div>
+
+        <div class="summary-block">
+          <div class="summary-row">
+            <span class="summary-dot" id="sumRomDot"></span>
+            <div>
+              <strong id="sumRomName">No ROM selected</strong>
+              <small id="sumRomSub">Choose a decrypted X/Y dump</small>
+            </div>
+          </div>
+          <div class="summary-row">
+            <span class="summary-icon" id="sumOutIcon"></span>
+            <div>
+              <strong id="sumOutName">No output folder</strong>
+              <small id="sumOutSub">LayeredFS patch destination</small>
+            </div>
+          </div>
+          <div class="summary-row">
+            <span class="summary-icon" id="sumSeedIcon"></span>
+            <div>
+              <strong id="sumSeed">Random seed</strong>
+              <small id="sumPreset">Custom rules</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="run-progress hidden" id="runProgress">
+          <div class="progress-head"><span id="progressStage">Preparing…</span><span id="progressPct">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-log" id="progressLog"></div>
+        </div>
+
+        <button class="primary-btn run-btn" id="btnStart">
+          <span>Randomize</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <button class="danger-btn hidden" id="btnCancel">Cancel run</button>
+
+        <div class="run-note" id="runNote">Creates a title folder for Luma3DS or Citra.</div>
+
+        <div class="runbar-divider"></div>
+
+        <div class="mini-section">
+          <div class="mini-section-head">
+            <span>Engine</span>
+            <span class="status-dot" id="engineDot"></span>
+          </div>
+          <div class="engine-line" id="engineLine">Checking…</div>
+          <button class="link-btn hidden" id="btnInstallEngine">Install engine</button>
+          <div class="engine-progress hidden" id="engineProgressWrap">
+            <div class="progress-track"><div class="progress-fill" id="engineProgressFill"></div></div>
+            <small id="engineProgressText">Installing…</small>
+          </div>
+        </div>
+
+        <div class="mini-section last-run hidden" id="lastRunCard">
+          <div class="mini-section-head"><span>Last run</span><span class="ok-label">Ready</span></div>
+          <div class="last-run-row"><span>Title</span><code id="lastTitle">—</code></div>
+          <div class="last-run-row"><span>Seed</span><code id="lastSeed">—</code></div>
+          <div class="last-run-actions">
+            <button class="mini-btn" id="btnOpenOutput">Open folder</button>
+            <button class="mini-btn subtle" id="btnCopySeed">Copy seed</button>
+          </div>
+        </div>
+
+        <div class="runbar-foot">
+          <button class="link-btn" id="btnViewLog">View run log</button>
+          <button class="link-btn" id="btnExportSettings">Export .rnqs</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toastHost" class="toast-host"></div>
+  <div id="modalHost"></div>
+
+  <script src="schema.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+﻿romName	String		
+currentRestrictions	GenRestrictions	relatives=1;gens=1,2,3,4,5,6,7	
+currentMiscTweaks	int	0	
+changeImpossibleEvolutions	boolean	false	
+estimateLevelForEvolutionImprovements	boolean	false	
+makeEvolutionsEasier	boolean	false	
+makeEvolutionsEasierLvl	int	40	
+removeTimeBasedEvolutions	boolean	false	
+raceMode	boolean	false	
+randomizeIntroMon	boolean	false	
+limitPokemon	boolean	false	
+banIrregularAltFormes	boolean	false	
+banPrematureEvos	boolean	false	
+dualTypeOnly	boolean	false	
+bstMod	BSTMod	UNCHANGED	UNCHANGED,RANDOM_BUFF_NERF,SHUFFLE,RANDOM
+bstFollowEvolutions	boolean	false	
+bstBuffNerfMaxPercentage	int	0	
+bstShuffleSwapLegendaries	boolean	false	
+baseStatisticsMod	BaseStatisticsMod	UNCHANGED	UNCHANGED,SHUFFLE,RANDOM
+baseStatsFollowEvolutions	boolean	false	
+baseStatsFollowMegaEvolutions	boolean	false	
+assignEvoStatsRandomly	boolean	false	
+updateBaseStats	boolean	false	
+updateBaseStatsToGeneration	int	0	
+standardizeEXPCurves	boolean	false	
+selectedEXPCurve	ExpCurve		Slow,Medium Slow,Medium Fast,Fast,Erratic,Fluctuating
+expCurveMod	ExpCurveMod	LEGENDARIES	LEGENDARIES,STRONG_LEGENDARIES,ALL
+abilitiesMod	AbilitiesMod	UNCHANGED	UNCHANGED,RANDOMIZE
+allowWonderGuard	boolean	true	
+abilitiesFollowEvolutions	boolean	false	
+abilitiesFollowMegaEvolutions	boolean	false	
+banTrappingAbilities	boolean	false	
+banNegativeAbilities	boolean	false	
+banBadAbilities	boolean	false	
+weighDuplicateAbilitiesTogether	boolean	false	
+ensureTwoAbilities	boolean	false	
+startersMod	StartersMod	UNCHANGED	UNCHANGED,CUSTOM,COMPLETELY_RANDOM,RANDOM_WITH_TWO_EVOLUTIONS,RANDOM_BASIC
+startersTypeMod	StartersTypeMod	NONE	NONE,FIRE_WATER_GRASS,TRIANGLE,UNIQUE,SINGLE_TYPE
+startersSingleType	Type		NORMAL,FIGHTING,FLYING,GRASS,WATER,FIRE,ROCK,GROUND,PSYCHIC,BUG,DRAGON,ELECTRIC,GHOST,POISON,ICE,STEEL,DARK,FAIRY
+startersNoDualTypes	boolean	false	
+allowStarterAltFormes	boolean	false	
+startersNoLegendaries	boolean	false	
+customStarters	int[]	0,0,0	
+randomizeStartersHeldItems	boolean	false	
+limitMainGameLegendaries	boolean	false	
+limit600	boolean	false	
+banBadRandomStarterHeldItems	boolean	false	
+startersBSTMinimum	int	0	
+startersBSTMaximum	int	0	
+speciesTypesMod	SpeciesTypesMod	UNCHANGED	UNCHANGED,RANDOM_FOLLOW_EVOLUTIONS,COMPLETELY_RANDOM
+typesFollowMegaEvolutions	boolean	false	
+evolutionsMod	EvolutionsMod	UNCHANGED	UNCHANGED,RANDOM,RANDOM_EVERY_LEVEL
+evosSimilarStrength	boolean	false	
+evosSameTyping	boolean	false	
+evosMaxThreeStages	boolean	false	
+evosForceChange	boolean	false	
+evosAllowAltFormes	boolean	false	
+evosForceGrowth	boolean	false	
+evosNoConvergence	boolean	false	
+adjustEvolutionLevels	boolean	false	
+randomizeMovePowers	boolean	false	
+randomizeMoveAccuracies	boolean	false	
+randomizeMovePPs	boolean	false	
+randomizeMoveTypes	boolean	false	
+randomizeMoveNames	boolean	false	
+randomizeMoveCategory	boolean	false	
+updateMoves	boolean	false	
+updateMovesToGeneration	int	0	
+updateMovesLegacy	boolean	false	
+movesetsMod	MovesetsMod	UNCHANGED	UNCHANGED,RANDOM_PREFER_SAME_TYPE,COMPLETELY_RANDOM,METRONOME_ONLY
+startWithGuaranteedMoves	boolean	false	
+guaranteedMoveCount	int	2	
+reorderDamagingMoves	boolean	false	
+movesetsForceGoodDamaging	boolean	false	
+movesetsGoodDamagingPercent	int	0	
+blockBrokenMovesetMoves	boolean	false	
+evolutionMovesForAll	boolean	false	
+trainersMod	TrainersMod	UNCHANGED	UNCHANGED,RANDOM,DISTRIBUTED,MAINPLAYTHROUGH,TYPE_THEMED,TYPE_THEMED_ELITE4_GYMS,KEEP_THEMED,KEEP_THEME_OR_PRIMARY
+rivalCarriesStarterThroughout	boolean	false	
+trainersUsePokemonOfSimilarStrength	boolean	false	
+trainersAvoidDuplicates	boolean	false	
+trainersMatchTypingDistribution	boolean	false	
+trainersBlockLegendaries	boolean	true	
+trainersUseLocalPokemon	boolean	false	
+trainersBlockEarlyWonderGuard	boolean	true	
+randomizeTrainerNames	boolean	false	
+randomizeTrainerClassNames	boolean	false	
+trainersEvolveTheirPokemon	boolean	false	
+trainersEvolutionLevelModifier	int	0	
+trainersLevelModified	boolean	false	
+trainersLevelModifier	int	0	
+eliteFourUniquePokemonNumber	int	0	
+allowTrainerAlternateFormes	boolean	false	
+swapTrainerMegaEvos	boolean	false	
+additionalBossTrainerPokemon	int	0	
+additionalImportantTrainerPokemon	int	0	
+additionalRegularTrainerPokemon	int	0	
+randomizeHeldItemsForBossTrainerPokemon	boolean	false	
+randomizeHeldItemsForImportantTrainerPokemon	boolean	false	
+randomizeHeldItemsForRegularTrainerPokemon	boolean	false	
+consumableItemsOnlyForTrainerPokemon	boolean	false	
+sensibleItemsOnlyForTrainerPokemon	boolean	false	
+highestLevelOnlyGetsItemsForTrainerPokemon	boolean	false	
+diverseTypesForBossTrainers	boolean	false	
+diverseTypesForImportantTrainers	boolean	false	
+diverseTypesForRegularTrainers	boolean	false	
+settingBattleStyle	BattleStyle	mod=UNCHANGED;style=SINGLE_BATTLE	
+shinyChance	boolean	false	
+betterBossTrainerMovesets	boolean	false	
+betterImportantTrainerMovesets	boolean	false	
+betterRegularTrainerMovesets	boolean	false	
+randomizeWildPokemon	boolean	false	
+wildPokemonZoneMod	WildPokemonZoneMod	GAME	NONE,ENCOUNTER_SET,MAP,NAMED_LOCATION,GAME
+splitWildZoneByEncounterTypes	boolean	false	
+wildPokemonTypeMod	WildPokemonTypeMod	NONE	NONE,RANDOM_THEMES,KEEP_PRIMARY
+keepWildTypeThemes	boolean	false	
+wildPokemonEvolutionMod	WildPokemonEvolutionMod	NONE	NONE,BASIC_ONLY,KEEP_STAGE
+keepWildEvolutionFamilies	boolean	false	
+similarStrengthEncounters	boolean	false	
+catchEmAllEncounters	boolean	false	
+useTimeBasedEncounters	boolean	false	
+blockWildLegendaries	boolean	true	
+useMinimumCatchRate	boolean	false	
+minimumCatchRateLevel	int	1	
+randomizeWildPokemonHeldItems	boolean	false	
+banBadRandomWildPokemonHeldItems	boolean	false	
+balanceShakingGrass	boolean	false	
+wildLevelsModified	boolean	false	
+wildLevelModifier	int	0	
+allowWildAltFormes	boolean	false	
+staticPokemonMod	StaticPokemonMod	UNCHANGED	UNCHANGED,RANDOM_MATCHING,COMPLETELY_RANDOM,SIMILAR_STRENGTH
+allowStaticAltFormes	boolean	false	
+swapStaticMegaEvos	boolean	false	
+staticLevelModified	boolean	false	
+staticLevelModifier	int	0	
+correctStaticMusic	boolean	false	
+totemPokemonMod	TotemPokemonMod	UNCHANGED	UNCHANGED,RANDOM,SIMILAR_STRENGTH
+allyPokemonMod	AllyPokemonMod	UNCHANGED	UNCHANGED,RANDOM,SIMILAR_STRENGTH
+auraMod	AuraMod	UNCHANGED	UNCHANGED,RANDOM,SAME_STRENGTH
+randomizeTotemHeldItems	boolean	false	
+totemLevelsModified	boolean	false	
+totemLevelModifier	int	0	
+allowTotemAltFormes	boolean	false	
+tmsMod	TMsMod	UNCHANGED	UNCHANGED,RANDOM
+tmLevelUpMoveSanity	boolean	false	
+keepFieldMoveTMs	boolean	false	
+fullHMCompat	boolean	false	
+tmsForceGoodDamaging	boolean	false	
+tmsGoodDamagingPercent	int	0	
+blockBrokenTMMoves	boolean	false	
+tmsFollowEvolutions	boolean	false	
+tmsHmsCompatibilityMod	TMsHMsCompatibilityMod	UNCHANGED	UNCHANGED,RANDOM_PREFER_TYPE,COMPLETELY_RANDOM,FULL
+moveTutorMovesMod	MoveTutorMovesMod	UNCHANGED	UNCHANGED,RANDOM
+tutorLevelUpMoveSanity	boolean	false	
+keepFieldMoveTutors	boolean	false	
+tutorsForceGoodDamaging	boolean	false	
+tutorsGoodDamagingPercent	int	0	
+blockBrokenTutorMoves	boolean	false	
+tutorFollowEvolutions	boolean	false	
+moveTutorsCompatibilityMod	MoveTutorsCompatibilityMod	UNCHANGED	UNCHANGED,RANDOM_PREFER_TYPE,COMPLETELY_RANDOM,FULL
+inGameTradesMod	InGameTradesMod	UNCHANGED	UNCHANGED,RANDOMIZE_GIVEN,RANDOMIZE_GIVEN_AND_REQUESTED
+randomizeInGameTradesNicknames	boolean	false	
+randomizeInGameTradesOTs	boolean	false	
+randomizeInGameTradesIVs	boolean	false	
+randomizeInGameTradesItems	boolean	false	
+fieldItemsMod	FieldItemsMod	UNCHANGED	UNCHANGED,SHUFFLE,RANDOM,RANDOM_EVEN
+banBadRandomFieldItems	boolean	false	
+shopItemsMod	ShopItemsMod	UNCHANGED	UNCHANGED,SHUFFLE,RANDOM
+banBadRandomShopItems	boolean	false	
+banRegularShopItems	boolean	false	
+banOPShopItems	boolean	false	
+guaranteeEvolutionItems	boolean	false	
+guaranteeXItems	boolean	false	
+balanceShopPrices	boolean	false	
+addCheapRareCandiesToShops	boolean	false	
+pickupItemsMod	PickupItemsMod	UNCHANGED	UNCHANGED,RANDOM
+banBadRandomPickupItems	boolean	false	
+typeEffectivenessMod	TypeEffectivenessMod	UNCHANGED	UNCHANGED,RANDOM,RANDOM_BALANCED,KEEP_IDENTITIES,INVERSE
+inverseTypesRandomImmunities	boolean	false	
+updateTypeEffectiveness	boolean	false	
+pokemonPalettesMod	PokemonPalettesMod	UNCHANGED	UNCHANGED,RANDOM
+pokemonPalettesFollowTypes	boolean	false	
+pokemonPalettesFollowEvolutions	boolean	false	
+pokemonPalettesShinyFromNormal	boolean	false	
